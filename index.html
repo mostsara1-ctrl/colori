@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méthode Distinctive | Pro V3</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3706/3706223.png">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+<div class="app-wrapper">
+    <header class="no-print">
+        <div class="header-top">
+            <h1 class="logo">Méthode Distinctive</h1>
+            <button onclick="toggleTheme()" class="theme-btn" title="تبديل الوضع الليلي/النهاري">🌓</button>
+        </div>
+        <div class="badge">النسخة الاحترافية الشاملة</div>
+    </header>
+
+    <main class="container no-print">
+        <section class="ocr-section">
+            <input type="file" id="imageInput" accept="image/*" style="display:none" onchange="processImage()">
+            <button class="btn-ocr" onclick="document.getElementById('imageInput').click()">📷 استخراج نص من صورة</button>
+            <div id="ocrStatus" style="display:none" class="loader">جاري معالجة الصورة...</div>
+        </section>
+
+        <textarea id="inputText" oninput="colorizeText()" placeholder="اكتب النص هنا..."></textarea>
+
+        <section class="settings-card">
+            <div class="control-row">
+                <div class="group">
+                    <label>الخط والحجم:</label>
+                    <select id="fontFamily" onchange="colorizeText()">
+                        <option value="'Amiri', serif">خط المصحف (أميري)</option>
+                        <option value="'Cairo', sans-serif">خط عصري (كايرو)</option>
+                    </select>
+                    <input type="range" id="fontSizeRange" min="20" max="100" value="45" oninput="colorizeText()">
+                </div>
+                <div class="group">
+                    <label>نمط التلوين والتدقيق:</label>
+                    <select id="coloringStyle" onchange="colorizeText()">
+                        <option value="diacriticOnly">تلوين (الحركة فقط) 🎨</option>
+                        <option value="full">تلوين (الحرف والحركة) 🌈</option>
+                    </select>
+                    <select id="checkerToggle" onchange="colorizeText()">
+                        <option value="on">تفعيل تدقيق النقص ✅</option>
+                        <option value="off">إيقاف التدقيق ❌</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="colors-grid">
+                <div class="color-dot"><label>فتحة</label><input type="color" id="fatha" value="#e74c3c"></div>
+                <div class="color-dot"><label>ضمة</label><input type="color" id="damma" value="#3498db"></div>
+                <div class="color-dot"><label>كسرة</label><input type="color" id="kasra" value="#f1c40f"></div>
+                <div class="color-dot"><label>سكون</label><input type="color" id="sukun" value="#95a5a6"></div>
+                <div class="color-dot"><label>ت.فتح</label><input type="color" id="tanwinF" value="#e67e22"></div>
+                <div class="color-dot"><label>ت.ضم</label><input type="color" id="tanwinD" value="#2ecc71"></div>
+                <div class="color-dot"><label>ت.كسر</label><input type="color" id="tanwinK" value="#1abc9c"></div>
+                <div class="color-dot"><label>المد</label><input type="color" id="mad" value="#9b59b6"></div>
+                <div class="color-dot"><label>النص</label><input type="color" id="charColor" value="#000000"></div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="colorizeText()">تلوين ✨</button>
+            <button class="btn btn-warning" onclick="saveToApp()">حفظ 💾</button>
+            <button class="btn btn-info" onclick="openInNewWindow()">صفحة مستقلة 📄</button>
+            <button id="speakBtn" class="btn btn-voice" onclick="speakText()">استماع 🔊</button>
+            <button class="btn btn-dark" onclick="window.print()">طباعة 🖨️</button>
+        </div>
+
+        <div class="share-actions">
+            <button onclick="shareWhatsApp()" class="share-btn wa">واتساب</button>
+            <button onclick="shareTelegram()" class="share-btn tg">تلغرام</button>
+            <button onclick="shareGeneric()" class="share-btn generic">مشاركة عامة</button>
+        </div>
+
+        <div id="result" class="output-area"></div>
+        <div id="warningMsg" class="warning-msg" style="display:none">⚠️ تنبيه: الحروف المظللة بالأحمر تفتقد للتشكيل.</div>
+
+        <section class="archive-section">
+            <h3>📑 الأرشيف</h3>
+            <div id="archiveList"></div>
+        </section>
+    </main>
+    <div id="printArea" class="print-only"></div>
+</div>
+
+<script src="script.js"></script>
+<script> if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); } </script>
+</body>
+</html>
